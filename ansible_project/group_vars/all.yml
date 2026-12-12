@@ -1,0 +1,21 @@
+# This file contains group variables for all hosts in the Ansible inventory.
+# Variables defined here will apply to all hosts unless overridden by host-specific variables.
+# In this file we will define the domain_name for all hosts in the inventory.
+# On top of that we will define the logging server for all hosts, specifying where they should send their logs.
+# Lastly, I will also include a list of loopback interfaces for all hosts.
+# I will define these variables below.
+
+# Define the domain name for all hosts.
+domain_name: ansible-lab.local
+
+# Define the logging server for all hosts.
+logging_server: 192.168.1.100
+
+# Define the loopback interfaces for all hosts.
+loopback_interfaces:
+  - loopback40
+  - loopback50
+  - loopback60
+
+# Just for fun, let's define a ntp server for all hosts.
+ntp_server: 192.168.1.200
