@@ -1,0 +1,24 @@
+# In this file we will define host-specific variables for the cat9k host.
+# This is important, because whichever variables are defined here will override the group variables for this specific host.
+# For example, if we want to set a different logging server for the cat9k host, we would define it here.
+# Similarly, we can define host-specific loopback interfaces or NTP server if needed.
+# Here we will not overwrite any of the group variables defined for all hosts.
+# Instead we will only define variables that are specific to the cat9k host, leaving the group variables intact.
+# In this case we will give the cat9k host a host specific hostname and a couple of host specific loopback interfaces.
+
+# Define the hostname for the cat9k host
+hostname: Data Center Core 3
+
+# Define host-specific loopback interfaces for the cat9k host
+loopback_interfaces:
+  - loopback350
+  - loopback400
+  - loopback450
+
+# Define host-specific interfaces for the cat9k host
+interfaces:
+  # Define the first host-specific interface for the cat9k host
+  - name: GigabitEthernet1/0/8
+
+    # Description for the host-specific interface
+    description: WAN interface

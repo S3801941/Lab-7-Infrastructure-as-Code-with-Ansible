@@ -1,0 +1,25 @@
+# In this file we will define host-specific variables for the cat8k host.
+# This is important, because whichever variables are defined here will override the group variables for this specific host.
+# For example, if we want to set a different logging server for the cat8k host, we would define it here.
+# Similarly, we can define host-specific loopback interfaces or NTP server if needed.
+# Here we will not overwrite any of the group variables defined for all hosts.
+# Instead we will only define variables that are specific to the cat8k host, leaving the group variables intact.
+# In this case we will give the cat8k host a host specific hostname and a couple of host specific loopback interfaces.
+
+# Define the hostname for the cat8k host
+hostname: Out-of-band Mgmt
+
+# Define host-specific loopback interfaces for the cat8k host
+loopback_interfaces:
+  - loopback200
+  - loopback250
+  - loopback300
+
+# Define host-specific interfaces for the cat8k host
+interfaces:
+  
+  # Define the first host-specific interface for the cat8k host
+  - name: GigabitEthernet3
+
+    # Description for the host-specific interface
+    description: out-of-band management uplink
