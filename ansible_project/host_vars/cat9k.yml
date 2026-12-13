@@ -18,7 +18,13 @@ loopback_interfaces:
 # Define host-specific interfaces for the cat9k host
 interfaces:
   # Define the first host-specific interface for the cat9k host
-  - name: GigabitEthernet1/0/8
+  - name: GigabitEthernet1/0/7
 
     # Description for the host-specific interface
     description: WAN interface
+  
+  # Define the second host-specific interface for the cat9k host
+  - name: GigabitEthernet1/0/8
+
+    # Description for the host-specific interface
+    description: LAN interface

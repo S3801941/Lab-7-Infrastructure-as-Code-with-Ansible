@@ -1,0 +1,40 @@
+{# This file will be used to provide a bassic configuration for all hosts that use it.
+   It will include common configuration elements that apply to all devices.
+   In this example, it will provide a basic configuration for all hosts.
+   I wil create a base template that will include the hostname of each host frond from the host_vars files.
+   It will also include the information provided in the all.yml file like the domain name, logging server, and NTP servers.
+   This template however will not include the loopback interfaces, because we will create separate templates for them. 
+#}
+
+{# Begin base template #}
+
+!
+{# generated header #}
+! Genberated by Ansible on {{ ansible_date_time.date }}
+
+{# Telling you which device this configuration is for with#}
+! Device: {{ inventory_hostname }}
+
+{# Device domain information #}
+ip domain name {{ domain_name }}
+
+{# device hostname information #}
+hostname {{ inventory_hostname }}
+
+{# ntp server information #}
+ntp server {{ ntp_server }}
+
+{# logging server information #}
+{% for logging_server in logging_servers %}
+logging host {{ logging_server }}
+{% endfor %}
+
+{# Configuring the banner on the device #}
+banner motd ^C
+{{ banner_message }}
+^C
+
+{# login banner information #}
+banner login ^C
+{{ login_banner }}
+^C

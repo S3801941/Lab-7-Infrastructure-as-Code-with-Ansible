@@ -19,7 +19,12 @@ loopback_interfaces:
 interfaces:
   
   # Define the first host-specific interface for the cat8k host
-  - name: GigabitEthernet3
+  - name: GigabitEthernet2
 
     # Description for the host-specific interface
     description: out-of-band management uplink
+  
+  - name: GigabitEthernet3
+
+    # Description for the host-specific interface
+    description: device uplink

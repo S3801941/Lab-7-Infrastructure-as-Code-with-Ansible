@@ -9,7 +9,9 @@
 domain_name: ansible-lab.local
 
 # Define the logging server for all hosts.
-logging_server: 192.168.1.100
+logging_servers:
+  - 192.168.1.100
+  - 192.168.1.101
 
 # Define the loopback interfaces for all hosts.
 loopback_interfaces:
@@ -19,3 +21,9 @@ loopback_interfaces:
 
 # Just for fun, let's define a ntp server for all hosts.
 ntp_server: 192.168.1.200
+
+# Defining the banner message for all hosts.
+banner_message: "Unauthorized access is prohibited!"
+
+# Defining the login banner for all hosts.
+login_banner: "Welcome to the Ansible Lab!"
