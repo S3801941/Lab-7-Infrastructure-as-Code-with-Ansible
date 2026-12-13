@@ -15,9 +15,9 @@ logging_servers:
 
 # Define the loopback shared list for all hosts.
 loopback_shared:
-  - loopback40
-  - loopback50
-  - loopback60
+  - Loopback40
+  - Loopback50
+  - Loopback60
 
 # Just for fun, let's define a ntp server for all hosts.
 ntp_server: 192.168.1.200

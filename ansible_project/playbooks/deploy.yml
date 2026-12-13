@@ -31,6 +31,12 @@
         src: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
       register: result
     
+    - name: Display the result of the configuration deployment
+      ansible.builtin.debug:
+        msg:
+          commands: "{{ result.commands | default([]) }}"
+          banners: "{{ result.banners | default({}) }}"
+    
     # Compare the running configuration with the intended configuration
     - name: Compare running and intended configuration
       cisco.ios.ios_config:
@@ -38,7 +44,9 @@
         intended_config: "{{ lookup('file', playbook_dir + '/../data/rendered/' ~ inventory_hostname ~ '.cfg') }}"
       diff: true
       register: compare_result
+      changed_when: false
 
+    # Inspect the result of the configuration comparison to understand what changes would be applied.
     - name: Inspect configuration comparison result
       ansible.builtin.debug:
         msg: "Configuration comparison result: {{ compare_result }}"

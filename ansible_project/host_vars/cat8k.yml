@@ -11,9 +11,9 @@ hostname: Out-of-band Mgmt
 
 # Define host-specific loopback host list for the cat8k host
 loopback_host:
-  - loopback200
-  - loopback250
-  - loopback300
+  - Loopback200
+  - Loopback250
+  - Loopback300
 
 # Define host-specific interfaces for the cat8k host
 interfaces:

@@ -11,9 +11,9 @@ hostname: Data Center Core 3
 
 # Define host-specific loopback host list for the cat9k host
 loopback_host:
-  - loopback350
-  - loopback400
-  - loopback450
+  - Loopback350
+  - Loopback400
+  - Loopback450
 
 # Define host-specific interfaces for the cat9k host
 interfaces:

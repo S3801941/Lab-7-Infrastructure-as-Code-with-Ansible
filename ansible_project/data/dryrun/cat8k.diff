@@ -7,7 +7,7 @@ platform qfp utilization monitor load 80
 platform punt-keepalive disable-kernel-core
 platform sslvpn use-pd
 platform console virtual
-hostname cat8000v
+hostname cat8k
 boot-start-marker
 boot system bootflash:packages.conf
 boot-end-marker
@@ -15,7 +15,7 @@ aaa new-model
 aaa authentication login default local
 aaa authorization exec default local 
 aaa session-id common
-ip domain name cisco.com
+ip domain name ansible-lab.local
 login on-success log
 subscriber templating
 vtp version 1
@@ -98,9 +98,27 @@ interface Loopback0
  ip address 10.0.0.1 255.255.255.0
 interface Loopback10
  no ip address
+interface Loopback40
+ description Shared loopback interface
+ no ip address
+interface Loopback50
+ description Shared loopback interface
+ no ip address
+interface Loopback60
+ description Shared loopback interface
+ no ip address
 interface Loopback109
  description Configured by RESTCONF ga jadi
  ip address 10.255.255.9 255.255.255.0
+interface Loopback200
+ description Host-specific loopback interface
+ no ip address
+interface Loopback250
+ description Host-specific loopback interface
+ no ip address
+interface Loopback300
+ description Host-specific loopback interface
+ no ip address
 interface VirtualPortGroup0
  ip address 192.168.1.1 255.255.255.0
  ip nat inside
@@ -109,12 +127,12 @@ interface GigabitEthernet1
  ip address 10.10.20.48 255.255.255.0
  negotiation auto
 interface GigabitEthernet2
- description Network Interface
+ description out-of-band management uplink
  no ip address
  shutdown
  negotiation auto
 interface GigabitEthernet3
- description Network Interface
+ description device uplink
  no ip address
  shutdown
  negotiation auto
@@ -132,13 +150,14 @@ ip access-list extended NAT-ACL
  10 permit ip 192.168.1.0 0.0.0.255 any
 ip access-list extended Test
  10 permit ip any host 1.1.1.1
+logging host 192.168.1.100
+logging host 192.168.1.101
 control-plane
+banner login ^C
+Welcome to the Ansible Lab!
+^C
 banner motd ^C
-Welcome to the DevNet Sandbox for Cat8000V and IOS XE
-The following programmability features are already enabled:
--NETCONF
--RESTCONF
-Thanks for stopping by.
+Unauthorized access is prohibited!
 ^C
 line con 0
  stopbits 1
@@ -151,6 +170,7 @@ call-home
  profile "CiscoTAC-1"
   active
   destination transport-method http
+ntp server 192.168.1.200
 telemetry ietf subscription 101
  encoding encode-kvgpb
  filter xpath /process-cpu-ios-xe-oper:cpu-usage/cpu-utilization/five-seconds
@@ -181,15 +201,15 @@ interface GigabitEthernet2
    description out-of-band management uplink
 interface GigabitEthernet3
    description device uplink
-interface loopback200
+interface Loopback200
   description Host-specific loopback interface
-interface loopback250
+interface Loopback250
   description Host-specific loopback interface
-interface loopback300
+interface Loopback300
   description Host-specific loopback interface
-interface loopback40
+interface Loopback40
   description Shared loopback interface
-interface loopback50
+interface Loopback50
   description Shared loopback interface
-interface loopback60
+interface Loopback60
   description Shared loopback interface

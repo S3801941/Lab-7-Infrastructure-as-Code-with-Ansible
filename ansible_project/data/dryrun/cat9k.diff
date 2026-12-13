@@ -4,7 +4,7 @@ service timestamps debug datetime msec
 service timestamps log datetime msec
 service password-encryption
 service internal
-hostname S1
+hostname cat9k
 vrf definition Mgmt-vrf
  address-family ipv4
  exit-address-family
@@ -25,7 +25,7 @@ aaa session-id common
 switch 1 provision c9kv-uadp-8p
 ip routing
 no ip domain lookup
-ip domain name lab.devnetsandbox.local
+ip domain name ansible-lab.local
 login on-success log
 ipv6 unicast-routing
 flow record NETFLOW-RECORD
@@ -165,9 +165,27 @@ policy-map QOS-POLICY
  class class-default
   bandwidth remaining percent 70 
 policy-map system-cpp-policy
+interface Loopback40
+ description Shared loopback interface
+ no ip address
+interface Loopback50
+ description Shared loopback interface
+ no ip address
+interface Loopback60
+ description Shared loopback interface
+ no ip address
 interface Loopback100
  description Created by network automation
  ip address 10.100.100.1 255.255.255.255
+interface Loopback350
+ description Host-specific loopback interface
+ no ip address
+interface Loopback400
+ description Host-specific loopback interface
+ no ip address
+interface Loopback450
+ description Host-specific loopback interface
+ no ip address
 interface GigabitEthernet0/0
  description DO NOT TOUCH
  vrf forwarding Mgmt-vrf
@@ -199,7 +217,9 @@ interface GigabitEthernet1/0/5
  description Customer ABC - backup link
 interface GigabitEthernet1/0/6
 interface GigabitEthernet1/0/7
+ description WAN interface
 interface GigabitEthernet1/0/8
+ description LAN interface
 interface Vlan1
  no ip address
 interface Vlan10
@@ -219,17 +239,26 @@ ip http authentication aaa login-authentication default
 ip http secure-server
 ip route vrf Mgmt-vrf 0.0.0.0 0.0.0.0 10.10.20.254
 ip ssh bulk-mode 131072
+logging host 192.168.1.100
+logging host 192.168.1.101
 tacacs server sandboxtacacs
  address ipv4 10.17.248.43
  key 7 030D480E050E351445
 control-plane
  service-policy input system-cpp-policy
+banner login ^C
+Welcome to the Ansible Lab!
+^C
+banner motd ^C
+Unauthorized access is prohibited!
+^C
 line con 0
  stopbits 1
 line vty 0 4
  transport input ssh
 line vty 5 15
  transport input ssh
+ntp server 192.168.1.200
 ntp server 10.17.251.250
 gnxi
 no gnxi enable-gnoi
@@ -260,15 +289,15 @@ interface GigabitEthernet1/0/7
    description WAN interface
 interface GigabitEthernet1/0/8
    description LAN interface
-interface loopback350
+interface Loopback350
   description Host-specific loopback interface
-interface loopback400
+interface Loopback400
   description Host-specific loopback interface
-interface loopback450
+interface Loopback450
   description Host-specific loopback interface
-interface loopback40
+interface Loopback40
   description Shared loopback interface
-interface loopback50
+interface Loopback50
   description Shared loopback interface
-interface loopback60
+interface Loopback60
   description Shared loopback interface

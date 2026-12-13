@@ -1,0 +1,15 @@
+Loopback0              10.0.0.1        YES NVRAM  up                    up      
+Loopback10             unassigned      YES unset  up                    up      
+Loopback40             unassigned      YES unset  up                    up      
+Loopback50             unassigned      YES unset  up                    up      
+Loopback60             unassigned      YES unset  up                    up      
+Loopback109            10.255.255.9    YES NVRAM  up                    up      
+Loopback200            unassigned      YES unset  up                    up      
+Loopback250            unassigned      YES unset  up                    up      
+Loopback300            unassigned      YES unset  up                    up
+description Shared loopback interface
+ description Shared loopback interface
+ description Shared loopback interface
+ description Host-specific loopback interface
+ description Host-specific loopback interface
+ description Host-specific loopback interface

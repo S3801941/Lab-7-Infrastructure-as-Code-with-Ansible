@@ -1,0 +1,39 @@
+# This playbook will perform a post-deployment check on the hosts.
+# This will be run after the deployment playbook to verify that the intended configuration has been applied successfully.
+# The playbook will prompt for device credentials at runtime and use them to authenticate with the devices.
+# The results of the post-deployment check will be saved in data/postcheck/{{ inventory_hostname }}.diff.
+# In this post check we are going to runn a couple of commands to see if the loopback interfaces are configured correctly.
+# We will use the cisco.ios.ios_command module to execute the commands and capture the output for verification.
+# The commands that we will use are 
+# - show ip interface brief | include Loopback
+# - show running-config | section loopback
+# The output of these commands will be save to data/postcheck/{{ inventory_hostname }}.txt.
+
+---
+- name: Post-deployment check of loopback interfaces
+  hosts: all
+
+  vars_prompt:
+    - name: "ansible_user"
+      prompt: "Enter device username"
+      private: no
+    - name: "ansible_password"
+      prompt: "Enter device password"
+      private: yes
+
+  gather_facts: no
+
+  tasks:
+    - name: Run post-deployment commands
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief | include Loopback
+          - show running-config | section loopback
+      register: postcheck_result
+
+    - name: Save post-deployment check result to file
+      ansible.builtin.copy:
+        content: "{{ postcheck_result.stdout | join('\n') }}"
+        mode: '0600'
+        dest: "{{ playbook_dir }}/../data/postcheck/{{ inventory_hostname }}.txt"
+      delegate_to: localhost
