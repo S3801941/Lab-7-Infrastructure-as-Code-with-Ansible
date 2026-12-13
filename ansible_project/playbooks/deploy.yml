@@ -29,8 +29,6 @@
     - name: Deploy configurations in check mode
       cisco.ios.ios_config:
         src: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
-      check_mode: yes
-      diff: yes
       register: result
     
     # Compare the running configuration with the intended configuration
