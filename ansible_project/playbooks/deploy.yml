@@ -1,0 +1,65 @@
+# This playbook will deploy the rendered configurations to the hosts.
+# This will be done using the rendered configuration files created by the render.yml playbook.
+# We will use cisco.ios.ios_config module to deploy the configurations to the devices.
+# The playbook will prompt for device credentials at runtime and use them to authenticate with the devices.
+# Run the playbook with --check to perform a dry run before actual deployment and capture diff to data/dryrun/host.diff.
+# The playbook will also support dry run mode to preview changes without applying them.
+
+---
+# This playbook performs a dry run deployment of configurations to all hosts.
+- name: Dry run deployment of configurations
+  
+  # This tells you which hosts will have configurations deployed in dry run mode.
+  hosts: all
+
+  # Ask for device credentials at runtime
+  vars_prompt:
+    - name: "ansible_user"
+      prompt: "Enter device username"
+      private: no
+    - name: "ansible_password"
+      prompt: "Enter device password"
+      private: yes
+
+  # Do not gather facts for the hosts as we only need to deploy configurations.
+  gather_facts: no
+
+  # Perform the tasks in check mode to simulate the deployment without making actual changes.
+  tasks:
+    - name: Deploy configurations in check mode
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
+      check_mode: yes
+      diff: yes
+      register: result
+    
+    # Compare the running configuration with the intended configuration
+    - name: Compare running and intended configuration
+      cisco.ios.ios_config:
+        diff_against: intended
+        intended_config: "{{ lookup('file', playbook_dir + '/../data/rendered/' ~ inventory_hostname ~ '.cfg') }}"
+      diff: true
+      register: compare_result
+
+    - name: Inspect configuration comparison result
+      ansible.builtin.debug:
+        msg: "Configuration comparison result: {{ compare_result }}"
+    
+    # Display the result of the dry run deployment in data/dryrun/{{ inventory_hostname }}.diff
+    - name: Save dry run result to file
+      ansible.builtin.copy:
+        content: |
+          {% if compare_result.diff is defined %}
+          === RUNNING CONFIGURATION ===
+          {{ compare_result.diff.before }}
+
+          === INTENDED CONFIGURATION ===
+          {{ compare_result.diff.after }}
+          {% else %}
+          No changes detected.
+          {% endif %}
+        mode: '0600'
+        dest: "{{ playbook_dir }}/../data/dryrun/{{ inventory_hostname }}.diff"
+      delegate_to: localhost
+
+    
