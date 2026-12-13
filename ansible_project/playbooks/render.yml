@@ -1,0 +1,58 @@
+# This playbook will render the configuration templates for the hosts.
+# It will do this by using both base.j2 and loopbacks.j2 templates to create one complete configuration for each host.
+# One rendered the configuration will be saved to the data/rendered directory, where it will be saved as {{inventory_hostname}}.cfg
+# The end result of this play book will be running it once and getting a complete configuration for each host saved in the data/rendered directory.
+
+# This signals the beginning of the playbook for rendering configuration templates for all hosts.
+---
+
+# This tells the playbooks name, which hosts it will run on, and whether to gather facts.
+- name: Render configuration templates for hosts
+  hosts: all
+  gather_facts: false # We will need this to get the ansible_date_time fact for rendering templates
+
+  #This section will give a variable for the rendered configurations
+  vars:
+    ansible_date_time:
+      date: "{{ lookup('pipe', 'date +%Y-%m-%d') }}"
+      time: "{{ lookup('pipe', 'date +%H:%M:%S') }}"
+
+  # This section will prompt the user for device credentials at runtime.
+  vars_prompt:
+
+    # Prompt for the device username.
+    - name: "device_user"
+      prompt: "Enter the device username"
+      private: no
+
+    # Prompt for the device password.
+    - name: "device_password"
+      prompt: "Enter the device password"
+      private: yes
+  # This section will render these two files and then concatenate them to create a complete configuration for each host.
+  tasks:
+
+    # Adding variables for the rendered configurations
+    - name: load shared variables
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/../group_vars/all.yml"
+
+    # Adding variables for the host-specific configurations
+    - name: load host-specific variables
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/../host_vars/{{ inventory_hostname }}.yml"
+
+
+    # This task will render the base and loopback configuration templates for each host and save them as facts.
+    - name: Render both base and loopback configuration templates
+      ansible.builtin.set_fact:
+        rendered_base: "{{ lookup('template', '../templates/base.j2') }}"
+        rendered_loopbacks: "{{ lookup('template', '../templates/loopbacks.j2') }}"
+
+    # This task will render the loopback configuration template for each host and append it to the existing configuration file.
+    - name: Combine rendered base and loopback configurations and save to file
+      ansible.builtin.copy:
+        content: "{{ rendered_base }}\n{{ rendered_loopbacks }}"
+        dest: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
+        mode: '0644'
+      delegate_to: localhost

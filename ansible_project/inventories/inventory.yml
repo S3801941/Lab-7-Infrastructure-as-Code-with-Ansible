@@ -21,8 +21,8 @@ all:
           ansible_connection: network_cli
 
           # The ansible_user and ansible_password will be provided by the user at runtime.
-          ansible_user: "{{ ansible_user }}"
-          ansible_password: "{{ ansible_password }}"
+          ansible_user: "{{ device_user }}"
+          ansible_password: "{{ device_password }}"
         
         # Define the Catalyst 9K device.
         cat9k:
@@ -31,8 +31,8 @@ all:
           ansible_connection: network_cli
 
           # The ansible_user and ansible_password will be provided by the user at runtime.
-          ansible_user: "{{ ansible_user }}"
-          ansible_password: "{{ ansible_password }}"
+          ansible_user: "{{ device_user }}"
+          ansible_password: "{{ device_password }}"
 
 # End of inventory file.
 

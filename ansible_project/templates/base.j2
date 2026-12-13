@@ -38,3 +38,9 @@ banner motd ^C
 banner login ^C
 {{ login_banner }}
 ^C
+
+{# Adds the interface configurations for the device #}
+{% for interface in interfaces %}
+interface {{ interface.name }}
+   description {{ interface.description }}
+{% endfor %}
