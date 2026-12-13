@@ -1,0 +1,19 @@
+{# Loopback interface configuration #}
+{# In this loopback template, we will configure the loopback interfaces for each host.
+   The loopback interfaces are defined in the host_vars files for each host allong with some loopback interfaces defined in the group_vars file.
+   This template will iterate over all the loopback interfaces defined for the host and generate the necessary configuration for each one.
+   This will need to be idempotent to ensure that running the template multiple times does not create duplicate configurations.
+   The configuration for each loopback interface will include the interface name and any relevant settings such as IP address.
+#}
+
+{# For each loopback interface defined for the host, generate the configuration #}
+{% for loopback in loopback_host %}
+interface {{ loopback }}
+  description Host-specific loopback interface
+{% endfor %}
+
+{# For each shared loopback interface defined for all hosts, generate the configuration #}
+{% for loopback in loopback_shared %}
+interface {{ loopback }}
+  description Shared loopback interface
+{% endfor %}

@@ -13,8 +13,8 @@ logging_servers:
   - 192.168.1.100
   - 192.168.1.101
 
-# Define the loopback interfaces for all hosts.
-loopback_interfaces:
+# Define the loopback shared list for all hosts.
+loopback_shared:
   - loopback40
   - loopback50
   - loopback60
